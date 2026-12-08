@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- SCREENS: designer furniture, not the product.
+     Shows any page of this project at three real viewports side by side: mobile 390×844, tablet 820×1180,
+     desktop 1440×900. Each frame is the page itself in an iframe at its true width, scaled down to fit.
+     Usage: screens.html?p=variants/home/a-jua.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Screens · Gypsy Tanzania Tours</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; }
+        body { background: #1a1917; color: #cfcac0; font: 13px/1.5 -apple-system, Inter, system-ui, sans-serif; min-height: 100vh; }
+        .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 20px;
+            background: #0f0f0e; font: 10.5px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+        .top a { color: #9b978d; text-decoration: none; border: 1px solid transparent; padding: 5px 7px; border-radius: 4px; }
+        .top a:hover { color: #f3efe6; }
+        .top .on { color: #f3efe6; border-color: #f08a3c66; }
+        .top .d { color: #f08a3c; border: 1px dashed #f08a3c88; padding: 4px 6px; border-radius: 4px; }
+        .top .sp { flex: 1; }
+        .top .grp { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+        .top .grp > span { color: #5e5b55; margin-right: 4px; }
+        .top select { font: inherit; text-transform: none; letter-spacing: 0; color: #f3efe6; background: #1c1b19; border: 1px solid #3a3833; border-radius: 4px; padding: 3px 4px; max-width: 200px; }
+        .stage { display: flex; gap: 36px; align-items: flex-start; padding: 30px 28px 60px; overflow-x: auto; }
+        .dev { flex: none; }
+        .dev .lab { display: flex; justify-content: space-between; gap: 12px; font: 10.5px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a867d; margin-bottom: 10px; }
+        .dev .lab a { color: #8a867d; }
+        .dev .lab a:hover { color: #f3efe6; }
+        .frame { position: relative; overflow: hidden; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px #33312c, 0 30px 60px -30px #000; }
+        .dev.phone .frame { border-radius: 30px; box-shadow: 0 0 0 8px #0b0b0a, 0 0 0 9px #3a3833, 0 30px 60px -30px #000; }
+        .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+    </style>
+</head>
+<body>
+<div class="top">
+    <a href="index.html" style="color:#f3efe6">← All ten designs</a><span class="d">Screens</span>
+    <span class="grp" id="pages"><span>Page</span></span>
+    <span class="sp"></span>
+    <span class="grp" id="scale"><span>Size</span></span>
+    <span class="grp"><span>Palette</span><select id="pal"></select></span>
+    <span class="grp"><span>Type</span><select id="fnt"></select></span>
+</div>
+<div class="stage" id="stage"></div>
+<script src="assets/palettes.js"></script>
+<script>
+    var PAGES = [
+        ['variants/home/a-jua.html', 'A · Jua'],
+        ['variants/home/b-crew.html', 'B · Crew'],
+        ['variants/home/c-safari-on-safari.html', 'C · Safari on Safari'],
+        ['variants/home/d-kadi.html', 'D · Kadi'],
+        ['variants/home/e-moshi.html', 'E · Moshi'],
+        ['variants/home/f-picha.html', 'F · Picha'],
+        ['variants/home/g-milango.html', 'G · Milango'],
+        ['variants/home/h-wageni.html', 'H · Wageni'],
+        ['variants/home/i-bei.html', 'I · Bei'],
+        ['variants/home/j-msimu.html', 'J · Msimu']
+    ];
+    var DEVICES = [
+        ['phone', 'Mobile', 390, 844],
+        ['tablet', 'Tablet', 820, 1180],
+        ['desktop', 'Desktop', 1440, 900]
+    ];
+    var q = new URLSearchParams(location.search);
+    var page = q.get('p') || PAGES[0][0];
+    var zoom = q.get('z') || 'fit';
+    var palette = q.get('palette') || 'default';
+    var font = q.get('font') || 'default';
+
+    function url(over) {
+        var n = new URLSearchParams({p: page, z: zoom, palette: palette, font: font});
+        Object.keys(over).forEach(function (k) { n.set(k, over[k]); });
+        return '?' + n.toString();
+    }
+
+    function group(id, items, current, key) {
+        var el = document.getElementById(id);
+        items.forEach(function (it) {
+            var a = document.createElement('a');
+            var over = {};
+            over[key] = it[0];
+            a.href = url(over);
+            a.textContent = key === 'p' && it[0] !== current ? it[1].charAt(0) : it[1];
+            a.title = it[1];
+            if (it[0] === current) { a.className = 'on'; }
+            el.appendChild(a);
+        });
+    }
+    group('pages', PAGES, page, 'p');
+    group('scale', [['fit', 'Fit'], ['tall', 'Tall']], zoom, 'z');
+
+    function fill(id, list, current, key) {
+        var sel = document.getElementById(id);
+        sel.innerHTML = '<option value="default">Direction default</option>' + list.map(function (p) {
+            return '<option value="' + p.key + '"' + (p.key === current ? ' selected' : '') + '>' + p.name + '</option>';
+        }).join('');
+        sel.addEventListener('change', function () { var over = {}; over[key] = sel.value; location.search = url(over); });
+    }
+    fill('pal', window.GT_PALETTES, palette, 'palette');
+    fill('fnt', window.GT_FONTS, font, 'font');
+    document.documentElement.removeAttribute('data-palette');
+    document.documentElement.removeAttribute('data-font');
+
+    var stage = document.getElementById('stage');
+    var src = page + '?palette=' + palette + '&font=' + font;
+    var avail = window.innerHeight - 140;
+    DEVICES.forEach(function (d) {
+        var h = zoom === 'tall' ? d[3] * 2.2 : d[3];
+        var s = Math.min(1, avail / d[3]) * (d[0] === 'phone' ? .82 : .62);
+        var wrap = document.createElement('div');
+        wrap.className = 'dev ' + d[0];
+        wrap.innerHTML = '<div class="lab"><span>' + d[1] + ' · ' + d[2] + '×' + d[3] + '</span><a href="' + src + '" target="_blank">Open ↗</a></div>' +
+            '<div class="frame" style="width:' + Math.round(d[2] * s) + 'px;height:' + Math.round(h * s) + 'px">' +
+            '<iframe src="' + src + '" style="width:' + d[2] + 'px;height:' + h + 'px;transform:scale(' + s + ')"></iframe></div>';
+        stage.appendChild(wrap);
+    });
+</script>
+</body>
+</html>

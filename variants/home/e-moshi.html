@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- E · MOSHI (the mountain from home). Source: the office on Old Moshi Road at the foot of Kilimanjaro, and the navy of the 2019 site. Mountain blue with the logo orange as the only accent; altitudes in plain figures; the three routes on a true elevation profile. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gypsy Tanzania Tours · Home E · Moshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ln:color-mix(in srgb,var(--tx) 13%,transparent);--ln2:color-mix(in srgb,var(--tx) 28%,transparent);--oln:color-mix(in srgb,var(--on-ink) 18%,transparent);
+  --oln2:color-mix(in srgb,var(--on-ink) 45%,transparent);--acc-lt:color-mix(in srgb,var(--acc) 62%,#fff);--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:15px/1.6 var(--body);color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;font-weight:600}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ph{position:relative;overflow:hidden;background:#d9d2c6}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover>.ph img{transform:scale(1.04)}
+[data-standin]::after{content:"Stand-in · needs " attr(data-standin);position:absolute;left:8px;top:8px;font:10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.55);border:1px dashed rgba(255,255,255,.7);padding:5px 6px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border:1px solid transparent;cursor:pointer;
+  font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.pri,.sec-btn{transition:filter .2s,background .2s,color .2s}.pri:hover,.sec-btn:hover{filter:brightness(.9)}
+.hd{position:sticky;top:0;z-index:50}
+.hd-in{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand .mk{width:62px;height:auto;flex:none}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:var(--disp);font-size:18px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.brand .wm small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;opacity:.75}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500}
+.nav a{position:relative;padding:6px 0;transition:color .2s}
+.hd-cta{height:42px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;margin-left:auto;padding:12px 10px}
+.burger i{display:block;height:2px;background:currentColor;border-radius:2px;margin:4px 0;transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.drawer{position:fixed;inset:72px 0 0 0;z-index:49;display:flex;flex-direction:column;gap:2px;padding:18px 18px 110px;background:var(--bg);
+  transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s;overflow-y:auto}
+.drawer.open{transform:none;opacity:1;visibility:visible;transition:transform .3s,opacity .3s}
+.drawer a{font-family:var(--disp);font-size:22px;font-weight:600;padding:14px 4px;border-bottom:1px solid var(--ln)}
+.sec{padding:84px 0}
+.sec-h{display:flex;align-items:flex-end;gap:24px;margin-bottom:32px}
+.sec-h>div:first-child{flex:1;min-width:0}
+.sec-h .lab{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.sec-h h2{font-size:38px;letter-spacing:-.015em}
+.sec-h .more{flex:none;font-weight:600;font-size:14.5px;padding-bottom:4px;transition:color .2s}
+.tour{display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.tour .ph{aspect-ratio:4/3}
+.tour .kind{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:6px 9px 5px;line-height:1}
+.tour .tb{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.tour .meta{display:flex;gap:14px;font-size:12.5px;margin-bottom:8px}
+.tour h3{font-size:19px;margin-bottom:6px}
+.tour .route{font-size:13.5px}
+.tour .tf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.tour .from{font-size:13px}
+.tour .from b{font-family:var(--disp);font-size:21px;font-weight:700;margin:0 2px}
+.tour .go{font-size:13.5px;font-weight:600;white-space:nowrap}
+.place{display:block;position:relative}
+.place .ph{aspect-ratio:4/3}
+.place .pb{padding:14px 2px 0}
+.place h3{font-size:19px}
+.place p{font-size:13.5px;margin-top:4px}
+.place .n{font-size:12px;letter-spacing:.06em;margin-top:8px;display:block}
+.fact .fig{font-family:var(--disp);font-size:56px;line-height:1;font-weight:700;display:block}
+.fact h3{font-size:18px;margin:14px 0 6px}
+.fact p{font-size:14px}
+.crew-in{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.crew .ph{aspect-ratio:5/4}
+.crew h2{font-size:38px;letter-spacing:-.015em;margin:12px 0 16px}
+.crew .lab{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.crew p{max-width:46ch}
+.crew ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
+.crew li{display:flex;gap:12px;align-items:baseline;font-size:14.5px}
+.crew li b{flex:none;width:112px;font-weight:600}
+.rev{display:flex;flex-direction:column;padding:24px}
+.rev .st{letter-spacing:3px;font-size:14px}
+.rev blockquote{font-size:17px;line-height:1.45;margin:14px 0 20px}
+.rev .by{margin-top:auto;font-size:13.5px}
+.rev .by b{display:block;font-size:14.5px;font-weight:600}
+.score{display:flex;align-items:baseline;gap:10px;flex:none;font-size:13.5px;padding-bottom:4px}
+.score b{font-family:var(--disp);font-size:30px;font-weight:700;line-height:1}
+.ask-in{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.ask h2{font-size:42px;letter-spacing:-.02em;margin:12px 0 16px}
+.ask .lab{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.ask .ways{list-style:none;padding:0;margin-top:26px;display:grid;gap:0}
+.ask .ways li{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--ln);font-size:15px}
+.ask .ways li span{flex:none;width:92px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px;opacity:.7}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{height:46px;padding:0 13px;border:1px solid var(--ln2);background:var(--field,#fff);font-weight:400;font-size:15px;
+  outline:0;transition:border-color .2s,box-shadow .2s;width:100%}
+.form textarea{height:92px;padding:11px 13px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:0;height:0}
+.chips span{display:inline-flex;align-items:center;height:38px;padding:0 15px;border:1px solid var(--ln2);font-weight:500;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.form .btn{grid-column:1/-1;width:100%}
+.ft{padding:56px 0 34px;font-size:14px}
+.ft-in{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:36px}
+.ft .brand .mk{width:70px}
+.ft h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+.ft ul{list-style:none;padding:0;display:grid;gap:8px}
+.ft .about{margin-top:16px;max-width:34ch}
+.ft .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--fln,var(--ln));font-size:12.5px}
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:1080px){
+  .nav,.hd-cta{display:none}.burger{display:block}
+  .g3{grid-template-columns:1fr 1fr}
+  .crew-in,.ask-in{grid-template-columns:1fr;gap:32px}
+  .ft-in{grid-template-columns:1fr 1fr}
+  .sec{padding:64px 0}
+}
+@media (max-width:640px){
+  .w{padding:0 18px}
+  .g3{grid-template-columns:1fr;gap:18px}
+  .hd-in{height:62px}.drawer{inset:62px 0 0 0}
+  .brand .mk{width:52px}.brand .wm b{font-size:16px}
+  .sec{padding:52px 0}
+  .sec-h{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}
+  .sec-h h2,.crew h2{font-size:29px}.ask h2{font-size:32px}
+  .form{grid-template-columns:1fr;padding:20px}
+  .ft-in{grid-template-columns:1fr;gap:28px}
+  .ft{padding-bottom:96px}
+  .crew li b{width:96px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:48;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--bg);border-top:1px solid var(--ln)}
+  .mbar .btn{height:46px;padding:0 10px}
+}
+
+:root{--bg:#f4f6fb;--paper:#fff;--tint:#e9edf7;--tx:#17223d;--dim:#5b6684;--ink:#12224a;--on-ink:#fff;--on-ink-dim:#c9d2ea;--acc:#f56a00;--acc-ink:#1d0d00;--deep:#c14600;--on-deep:#fff;
+  --disp:"IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.hd{background:var(--ink);color:var(--on-ink)}
+.nav{color:var(--on-ink-dim)}.nav a:hover{color:var(--on-ink)}
+.drawer{background:var(--ink);color:var(--on-ink);--ln:var(--oln)}
+.btn{border-radius:10px}
+.pri{background:var(--acc);color:var(--acc-ink)}
+.gho{border-color:var(--oln2);color:var(--on-ink)}.gho:hover{border-color:var(--on-ink);background:var(--oln)}
+.sec-btn{background:var(--ink);color:var(--on-ink)}
+.hero{position:relative;color:var(--on-ink);background:var(--ink);overflow:hidden}
+.hb{position:absolute;inset:0}
+.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 94%,transparent) 0,color-mix(in srgb,var(--ink) 78%,transparent) 34%,color-mix(in srgb,var(--ink) 12%,transparent) 72%),linear-gradient(0deg,color-mix(in srgb,var(--ink) 90%,transparent) 0,transparent 34%)}
+.hero .w{position:relative;z-index:1;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;padding-top:92px;padding-bottom:0}
+.hero .lab{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--acc-lt)}
+.hero h1{font-size:72px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:22px 0 20px;max-width:11.5em}
+.hero p{font-size:18px;color:var(--on-ink-dim);max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.alts{list-style:none;padding:0;margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--oln2)}
+.alts li{position:relative;padding:18px 0 26px;font-size:13.5px;color:var(--on-ink-dim)}
+.alts li::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:10px;background:var(--on-ink)}
+.alts b{display:block;font:500 22px/1 var(--mono);color:var(--on-ink);margin-bottom:7px}
+.alts li:last-child b{color:var(--acc-lt)}
+.sec-h .lab,.crew .lab,.ask .lab{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--deep)}
+.sec-h .more{color:var(--deep)}.sec-h .more:hover{color:var(--tx)}
+.routes{background:var(--paper);border-bottom:1px solid var(--ln)}
+.tabs{display:flex;gap:6px;flex:none;padding:5px;background:var(--bg);border-radius:14px}
+.tabs button{display:flex;align-items:baseline;gap:8px;height:42px;padding:0 16px;border:0;background:none;border-radius:10px;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--dim);transition:background .25s,color .25s,box-shadow .25s}
+.tabs small{font:400 11.5px/1 var(--mono)}
+.tabs button.on{background:var(--ink);color:var(--on-ink)}
+.panels{display:grid}
+.panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.prof{position:relative;aspect-ratio:1000/300;margin:46px 0 58px;background:repeating-linear-gradient(0deg,var(--ln) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--ln2)}
+.prof svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.prof .ar{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.prof .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.pt{position:absolute;width:0;height:0}
+.pt i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.pt.top i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
+.pt b{position:absolute;bottom:14px;left:0;transform:translateX(-50%);font:500 12.5px/1 var(--mono);white-space:nowrap}
+.pt span{position:absolute;top:16px;left:0;transform:translateX(-50%);font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--dim)}
+.pt.top span{color:var(--deep)}
+.camps{display:none}
+.rfacts{display:grid;grid-template-columns:.6fr 1fr 1fr 1.3fr auto;gap:28px;align-items:end;padding-top:6px}
+.rfacts span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:6px}
+.rfacts b{font:500 20px/1.15 var(--mono)}
+.tour{background:var(--paper);border:1px solid var(--ln);border-radius:14px}
+.tour:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px color-mix(in srgb,var(--ink) 55%,transparent)}
+.tour .kind{background:var(--ink);color:var(--on-ink);border-radius:6px;font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;padding:7px 9px}
+.tour .meta{font:400 12px/1.4 var(--mono);color:var(--dim)}
+.tour .route,.tour .from{color:var(--dim)}
+.tour .from b{font:500 21px/1 var(--mono);color:var(--tx)}
+.tour .go{color:var(--deep)}
+.place .ph{border-radius:14px}
+.place p{color:var(--dim)}.place .n{font:500 12.5px/1 var(--mono);color:var(--deep)}
+.why{background:var(--ink);color:var(--on-ink)}
+.why .sec-h .lab{color:var(--acc-lt)}
+.fact{border-top:1px solid var(--oln2);padding-top:22px}
+.fact .fig{font:500 60px/1 var(--mono);letter-spacing:-.03em;color:var(--acc-lt)}
+.fact p{color:var(--on-ink-dim)}
+.crew .ph{border-radius:14px}
+.crew p,.crew li span{color:var(--dim)}
+.rev{background:var(--paper);border:1px solid var(--ln);border-radius:14px}
+.rev .st{color:var(--acc)}
+.rev .by{color:var(--dim)}.rev .by b{color:var(--tx)}
+.score{color:var(--dim)}.score b{font:500 30px/1 var(--mono);color:var(--tx)}
+.ask{background:var(--paper);border-top:1px solid var(--ln)}
+.ask p{color:var(--dim)}
+.ask .ways li:last-child{border-bottom:1px solid var(--ln)}
+.form{background:var(--bg);border-radius:14px;border:1px solid var(--ln)}
+.form input,.form select,.form textarea{border-radius:10px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 14%,transparent)}
+.chips span{border-radius:10px;background:var(--field,#FFF)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.ft{background:var(--ink);color:var(--on-ink-dim);--fln:var(--oln)}
+.ft .wm b,.ft h4{color:var(--on-ink)}.ft a:hover{color:var(--acc-lt)}
+.mbar{background:var(--ink);border-top-color:var(--oln)}
+.wa{border-color:var(--oln2);color:var(--on-ink)}
+@media (max-width:1080px){
+  .rfacts{grid-template-columns:1fr 1fr;gap:22px}
+  .rfacts .btn{grid-column:1/-1}
+  .hero h1{font-size:60px}
+}
+@media (max-width:820px){
+  .routes .sec-h{flex-direction:column;align-items:flex-start}
+  .tabs{width:100%}.tabs button{flex:1;justify-content:center;padding:0 6px}
+  .prof{aspect-ratio:1000/520;margin:38px 0 22px}
+  .pt span{display:none}
+  .pt b{font-size:10.5px}
+  .camps{display:grid;list-style:none;padding:0;margin-bottom:24px;counter-reset:c}
+  .camps li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14.5px;counter-increment:c}
+  .camps li span::before{content:counter(c);display:inline-block;width:24px;font:500 12px/1 var(--mono);color:var(--dim)}
+  .camps b{font:500 14px/1.5 var(--mono)}
+}
+@media (max-width:640px){
+  .hero .w{min-height:0;padding-top:48px}
+  .hero h1{font-size:42px}.hero p{font-size:16.5px}
+  .hb::after{background:linear-gradient(0deg,color-mix(in srgb,var(--ink) 96%,transparent) 0,color-mix(in srgb,var(--ink) 72%,transparent) 100%)}
+  .cta .btn{flex:1}
+  .alts{grid-template-columns:1fr 1fr;margin-top:44px}
+  .alts li{padding:14px 0 16px}
+  .alts li:nth-child(n+3){border-top:1px solid var(--oln2)}
+  .alts li:nth-child(n+3)::before{top:-5px}
+  .alts b{font-size:19px}
+  .tabs small{display:none}
+}
+@media (max-width:820px){.pt.top b{transform:translateX(-88%)}}
+</style>
+<link rel="stylesheet" href="../../assets/palettes.css">
+<script src="../../assets/palettes.js"></script>
+</head>
+<body class="d-e">
+<header class="hd"><div class="w hd-in"><a class="brand" href="#"><svg class="mk" viewBox="120 180 1120 720" role="img" aria-label="Gypsy Tanzania Tours"><defs><linearGradient id="sg12" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#b92d00"/><stop offset=".55" stop-color="#e85a00"/><stop offset="1" stop-color="#ff7a05"/></linearGradient><clipPath id="sc12"><circle cx="882" cy="540" r="345"/></clipPath></defs><circle cx="882" cy="540" r="345" fill="url(#sg12)"/><g fill="#fff"><g transform="translate(0,984) scale(.1,-.1)"><path d="M8220 7195 c-20 -24 6 -126 62 -238 51 -102 51 -101 172 -173 26 -16 61 -37 78 -48 16 -10 71 -29 121 -41 185 -45 363 -98 393 -116 18 -11 58 -24 90 -30 165 -31 220 -129 155 -277 -28 -64 -31 -80 -31 -174 0 -197 -28 -283 -142 -436 -88 -118 -242 -269 -389 -380 -52 -40 -132 -101 -179 -137 -142 -110 -445 -246 -625 -280 -44 -9 -152 -20 -240 -25 -201 -12 -198 -12 -385 -67 -179 -52 -170 -48 -276 -124 -45 -32 -101 -67 -125 -78 -24 -10 -60 -35 -79 -56 -19 -20 -62 -55 -95 -78 -33 -22 -82 -61 -110 -85 -27 -25 -75 -56 -105 -69 -30 -13 -104 -49 -165 -79 -60 -30 -136 -61 -169 -69 -32 -8 -80 -28 -105 -45 -26 -16 -65 -36 -86 -44 -39 -14 -107 -44 -245 -109 -246 -115 -361 -132 -939 -141 -335 -6 -353 -8 -487 -72 -63 -30 -76 -41 -112 -96 -23 -35 -61 -90 -86 -123 -25 -33 -58 -78 -73 -100 -18 -25 -51 -52 -91 -73 -84 -45 -82 -59 15 -112 114 -62 139 -83 159 -137 9 -27 32 -88 51 -137 40 -105 39 -123 -21 -203 -51 -70 -115 -108 -206 -122 -36 -6 -94 -20 -128 -31 -87 -27 -497 -24 -814 6 -141 14 -182 -18 -458 -354 -28 -34 -72 -79 -98 -100 -59 -47 -167 -162 -214 -227 -56 -77 -113 -126 -239 -208 -131 -85 -155 -110 -206 -211 -64 -127 -216 -287 -287 -300 -68 -13 -166 -115 -166 -173 0 -81 132 -103 215 -38 20 17 59 46 85 65 125 92 162 124 226 195 38 42 84 102 102 133 46 77 61 93 177 180 142 106 198 123 226 70 15 -29 -22 -143 -65 -196 -65 -81 -105 -242 -68 -275 60 -54 280 93 366 243 62 109 479 537 561 576 28 13 70 35 95 49 62 35 191 35 340 0 69 -16 136 -25 195 -25 52 0 126 -9 175 -20 71 -16 123 -20 318 -20 268 0 273 1 363 84 73 68 139 100 258 125 103 23 178 62 225 118 15 18 49 44 75 57 32 17 85 67 171 161 177 195 228 213 460 165 52 -11 111 -20 131 -20 20 0 56 -7 80 -16 116 -42 656 -26 751 22 25 13 81 31 123 39 42 9 114 31 158 49 45 18 122 43 171 55 49 12 118 36 154 53 37 17 82 36 102 43 172 63 428 222 654 405 93 76 111 96 135 152 11 25 35 64 54 85 19 21 61 79 94 128 99 148 229 255 384 315 185 71 253 -1 177 -190 -14 -36 -31 -99 -37 -140 -10 -66 -19 -91 -60 -167 -5 -10 -25 -53 -45 -96 -28 -61 -54 -97 -119 -165 -91 -94 -117 -135 -117 -180 0 -36 37 -72 75 -72 32 0 232 90 282 127 35 25 128 206 159 306 9 29 31 86 49 127 19 41 41 101 50 133 19 65 78 225 136 369 97 239 69 379 -81 403 -197 31 -213 164 -39 334 37 36 105 103 151 147 46 45 117 105 158 134 41 28 100 69 130 91 119 86 198 92 435 32 332 -86 548 -6 581 214 15 102 -28 148 -203 212 -139 51 -135 49 -237 131 -137 111 -184 277 -128 456 52 168 24 244 -92 244 -111 0 -137 36 -155 216 -11 122 -36 178 -109 246 -53 50 -55 50 -212 68 -145 16 -186 28 -238 70 -79 62 -152 77 -152 32 0 -24 41 -62 115 -105 33 -20 84 -56 114 -82 30 -25 76 -58 104 -71 145 -74 239 -243 183 -329 -32 -48 -63 -38 -201 70 -22 17 -65 46 -95 64 -30 19 -69 46 -87 62 -82 71 -253 128 -478 159 -158 21 -238 40 -300 69 -72 35 -225 168 -244 214 -7 17 -19 47 -27 65 -15 35 -34 41 -54 17z"/></g></g></svg><span class="wm"><b>Gypsy Tanzania Tours</b><small>Safari on Safari</small></span></a><nav class="nav"><a href="#">Safaris</a><a href="#">Kilimanjaro</a><a href="#">Zanzibar</a><a href="#">Day trips</a><a href="#">About</a><a href="#">Contact</a></nav><a class="btn pri hd-cta" href="#ask">Plan my trip</a><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button></div></header><div class="drawer" id="drawer"><a href="#">Safaris</a><a href="#">Kilimanjaro</a><a href="#">Zanzibar</a><a href="#">Day trips</a><a href="#">About</a><a href="#">Contact</a></div><section class="hero"><div class="ph hb"><img src="../../assets/photos/elephants-kilimanjaro.jpg" alt="Elephants crossing in front of Kilimanjaro" style="object-position:50% 45%" loading="lazy"></div><div class="w"><div class="ht"><span class="lab">03°21′ S · 37°20′ E · Moshi, 890 m</span><h1>Kilimanjaro is our back garden.</h1><p>We live at the foot of the mountain. Climb it with us, then let us show you the plains and the coast.</p><div class="cta"><a class="btn pri" href="#ask">Plan my trip</a><a class="btn gho" href="#routes">Compare the routes</a></div></div><ol class="alts"><li><b>890 m</b>Moshi, our office</li><li><b>1,879 m</b>Marangu gate</li><li><b>4,720 m</b>Kibo hut</li><li><b>5,895 m</b>Uhuru Peak</li></ol></div></section><section class="sec routes" id="routes" data-tabs><div class="w"><div class="sec-h rv"><div><span class="lab">Kilimanjaro · 5,895 m</span><h2>Three ways to the summit</h2></div><div class="tabs" role="tablist"><button class="on" data-tab="marangu" role="tab">Marangu<small>6 days</small></button><button class="" data-tab="machame" role="tab">Machame<small>7 days</small></button><button class="" data-tab="rongai" role="tab">Rongai<small>6 days</small></button></div></div><div class="panels rv"><div class="panel on" data-panel="marangu"><div class="prof"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="60.00,300 60.00,251.17 280.00,204.44 500.00,148.89 720.00,93.33 940.00,28.06 940.00,300" class="ar"/><polyline points="60.00,251.17 280.00,204.44 500.00,148.89 720.00,93.33 940.00,28.06" class="ln" vector-effect="non-scaling-stroke"/></svg><div class="pt" style="left:6.00%;top:83.72%"><b>1,879 m</b><i></i><span>Marangu gate</span></div><div class="pt" style="left:28.00%;top:68.15%"><b>2,720 m</b><i></i><span>Mandara hut</span></div><div class="pt" style="left:50.00%;top:49.63%"><b>3,720 m</b><i></i><span>Horombo hut</span></div><div class="pt" style="left:72.00%;top:31.11%"><b>4,720 m</b><i></i><span>Kibo hut</span></div><div class="pt top" style="left:94.00%;top:9.35%"><b>5,895 m</b><i></i><span>Uhuru Peak</span></div></div><ol class="camps"><li><span>Marangu gate</span><b>1,879 m</b></li><li><span>Mandara hut</span><b>2,720 m</b></li><li><span>Horombo hut</span><b>3,720 m</b></li><li><span>Kibo hut</span><b>4,720 m</b></li><li><span>Uhuru Peak</span><b>5,895 m</b></li></ol><div class="rfacts"><div><span>Days</span><b>6</b></div><div><span>From, per person</span><b>$1,380</b></div><div><span>You sleep in</span><b>Mountain huts</b></div><div><span>Approach</span><b>South-east</b></div><a class="btn pri" href="#">See the Marangu route</a></div></div><div class="panel" data-panel="machame"><div class="prof"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="60.00,300 60.00,264.44 206.67,198.06 353.33,147.22 500.00,138.89 646.67,133.61 793.33,95.94 940.00,28.06 940.00,300" class="ar"/><polyline points="60.00,264.44 206.67,198.06 353.33,147.22 500.00,138.89 646.67,133.61 793.33,95.94 940.00,28.06" class="ln" vector-effect="non-scaling-stroke"/></svg><div class="pt" style="left:6.00%;top:88.15%"><b>1,640 m</b><i></i><span>Machame gate</span></div><div class="pt" style="left:20.67%;top:66.02%"><b>2,835 m</b><i></i><span>Machame camp</span></div><div class="pt" style="left:35.33%;top:49.07%"><b>3,750 m</b><i></i><span>Shira cave</span></div><div class="pt" style="left:50.00%;top:46.30%"><b>3,900 m</b><i></i><span>Barranco</span></div><div class="pt" style="left:64.67%;top:44.54%"><b>3,995 m</b><i></i><span>Karanga</span></div><div class="pt" style="left:79.33%;top:31.98%"><b>4,673 m</b><i></i><span>Barafu</span></div><div class="pt top" style="left:94.00%;top:9.35%"><b>5,895 m</b><i></i><span>Uhuru Peak</span></div></div><ol class="camps"><li><span>Machame gate</span><b>1,640 m</b></li><li><span>Machame camp</span><b>2,835 m</b></li><li><span>Shira cave</span><b>3,750 m</b></li><li><span>Barranco</span><b>3,900 m</b></li><li><span>Karanga</span><b>3,995 m</b></li><li><span>Barafu</span><b>4,673 m</b></li><li><span>Uhuru Peak</span><b>5,895 m</b></li></ol><div class="rfacts"><div><span>Days</span><b>7</b></div><div><span>From, per person</span><b>$1,604</b></div><div><span>You sleep in</span><b>Tents</b></div><div><span>Approach</span><b>South-west</b></div><a class="btn pri" href="#">See the Machame route</a></div></div><div class="panel" data-panel="rongai"><div class="prof"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="60.00,300 60.00,247.22 206.67,207.17 353.33,163.89 500.00,155.56 646.67,115.83 793.33,93.33 940.00,28.06 940.00,300" class="ar"/><polyline points="60.00,247.22 206.67,207.17 353.33,163.89 500.00,155.56 646.67,115.83 793.33,93.33 940.00,28.06" class="ln" vector-effect="non-scaling-stroke"/></svg><div class="pt" style="left:6.00%;top:82.41%"><b>1,950 m</b><i></i><span>Rongai gate</span></div><div class="pt" style="left:20.67%;top:69.06%"><b>2,671 m</b><i></i><span>Simba camp</span></div><div class="pt" style="left:35.33%;top:54.63%"><b>3,450 m</b><i></i><span>Second cave</span></div><div class="pt" style="left:50.00%;top:51.85%"><b>3,600 m</b><i></i><span>Kikelewa</span></div><div class="pt" style="left:64.67%;top:38.61%"><b>4,315 m</b><i></i><span>Mawenzi Tarn</span></div><div class="pt" style="left:79.33%;top:31.11%"><b>4,720 m</b><i></i><span>Kibo hut</span></div><div class="pt top" style="left:94.00%;top:9.35%"><b>5,895 m</b><i></i><span>Uhuru Peak</span></div></div><ol class="camps"><li><span>Rongai gate</span><b>1,950 m</b></li><li><span>Simba camp</span><b>2,671 m</b></li><li><span>Second cave</span><b>3,450 m</b></li><li><span>Kikelewa</span><b>3,600 m</b></li><li><span>Mawenzi Tarn</span><b>4,315 m</b></li><li><span>Kibo hut</span><b>4,720 m</b></li><li><span>Uhuru Peak</span><b>5,895 m</b></li></ol><div class="rfacts"><div><span>Days</span><b>6</b></div><div><span>From, per person</span><b>$1,410</b></div><div><span>You sleep in</span><b>Tents</b></div><div><span>Approach</span><b>North, from the Kenyan side</b></div><a class="btn pri" href="#">See the Rongai route</a></div></div></div></div></section><section class="sec tours" id="tours"><div class="w"><div class="sec-h rv"><div><span class="lab">From Moshi</span><h2>Climbs and safaris our guests book most</h2></div><a class="more" href="#">All trips →</a></div><div class="g3"><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/zebras-tarangire.jpg" alt="3 Days Northern Tanzania Safari" style="object-position:50% 70%" loading="lazy"><span class="kind">Safari</span></div><div class="tb"><div class="meta"><span>3 days · 2 nights</span><span>Lodge or camping</span></div><h3>3 Days Northern Tanzania Safari</h3><p class="route">Tarangire · Lake Manyara · Ngorongoro</p><div class="tf"><span class="from">From <b>$695</b> per person</span><span class="go">View trip →</span></div></div></a><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/elephants-sparring.jpg" alt="4 Days Northern Tanzania Safari" style="object-position:50% 50%" loading="lazy"><span class="kind">Safari</span></div><div class="tb"><div class="meta"><span>4 days · 3 nights</span><span>Lodge or camping</span></div><h3>4 Days Northern Tanzania Safari</h3><p class="route">Tarangire · Serengeti · Ngorongoro</p><div class="tf"><span class="from">From <b>$1,070</b> per person</span><span class="go">View trip →</span></div></div></a><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/elephant-family.jpg" alt="6 Days Northern Tanzania Safari" style="object-position:60% 50%" loading="lazy"><span class="kind">Safari</span></div><div class="tb"><div class="meta"><span>6 days · 5 nights</span><span>Lodge or camping</span></div><h3>6 Days Northern Tanzania Safari</h3><p class="route">Tarangire · Manyara · Serengeti · Ngorongoro</p><div class="tf"><span class="from">From <b>$1,020</b> per person</span><span class="go">View trip →</span></div></div></a><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/kilimanjaro.jpg" alt="6 Days Marangu Route" style="object-position:40% 30%" loading="lazy"><span class="kind">Kilimanjaro</span></div><div class="tb"><div class="meta"><span>6 days · 5 nights</span><span>Hut route</span></div><h3>6 Days Marangu Route</h3><p class="route">Mandara · Horombo · Kibo · Uhuru Peak</p><div class="tf"><span class="from">From <b>$1,380</b> per person</span><span class="go">View trip →</span></div></div></a><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/climbers-rock.jpg" alt="7 Days Machame Route" style="object-position:50% 60%" loading="lazy"><span class="kind">Kilimanjaro</span></div><div class="tb"><div class="meta"><span>7 days · 6 nights</span><span>Camping route</span></div><h3>7 Days Machame Route</h3><p class="route">Shira · Barranco · Barafu · Uhuru Peak</p><div class="tf"><span class="from">From <b>$1,604</b> per person</span><span class="go">View trip →</span></div></div></a><a class="tour rv" href="#"><div class="ph"><img src="../../assets/photos/climbers-banner.jpg" alt="6 Days Rongai Route" style="object-position:50% 40%" loading="lazy"><span class="kind">Kilimanjaro</span></div><div class="tb"><div class="meta"><span>6 days · 5 nights</span><span>Camping route</span></div><h3>6 Days Rongai Route</h3><p class="route">Simba · Kikelewa · Mawenzi Tarn · Uhuru Peak</p><div class="tf"><span class="from">From <b>$1,410</b> per person</span><span class="go">View trip →</span></div></div></a></div></div></section><section class="sec places" id="places"><div class="w"><div class="sec-h rv"><div><span class="lab">Where we take you</span><h2>Down from the mountain</h2></div><a class="more" href="#">All destinations →</a></div><div class="g3"><a class="place rv" href="#"><div class="ph"><img src="../../assets/photos/elephant-family.jpg" alt="Serengeti" style="object-position:30% 50%" loading="lazy"></div><div class="pb"><h3>Serengeti</h3><p>The great migration and the big cats</p><span class="n">14,750 km²</span></div></a><a class="place rv" href="#"><div class="ph" data-standin="Ngorongoro crater floor"><img src="../../assets/photos/elephants-dawn.jpg" alt="Ngorongoro Crater" style="object-position:50% 80%" loading="lazy"></div><div class="pb"><h3>Ngorongoro Crater</h3><p>A whole ecosystem inside one caldera</p><span class="n">19 km across</span></div></a><a class="place rv" href="#"><div class="ph"><img src="../../assets/photos/zebras-tarangire.jpg" alt="Tarangire" style="object-position:50% 40%" loading="lazy"></div><div class="pb"><h3>Tarangire</h3><p>Elephant herds under the baobabs</p><span class="n">2,850 km²</span></div></a><a class="place rv" href="#"><div class="ph"><img src="../../assets/photos/giraffes-kilimanjaro.jpg" alt="Kilimanjaro" style="object-position:50% 20%" loading="lazy"></div><div class="pb"><h3>Kilimanjaro</h3><p>The roof of Africa, from our doorstep</p><span class="n">5,895 m</span></div></a><a class="place rv" href="#"><div class="ph"><img src="../../assets/photos/jetty.jpg" alt="Zanzibar" style="object-position:50% 60%" loading="lazy"></div><div class="pb"><h3>Zanzibar</h3><p>Spice island and white beaches</p><span class="n">35 min by air</span></div></a><a class="place rv" href="#"><div class="ph" data-standin="Lake Manyara"><img src="../../assets/photos/leopard-tree.jpg" alt="Lake Manyara" style="object-position:50% 45%" loading="lazy"></div><div class="pb"><h3>Lake Manyara</h3><p>Tree-climbing lions and flamingos</p><span class="n">330 km²</span></div></a></div></div></section><section class="sec why" id="why"><div class="w"><div class="sec-h rv"><div><span class="lab">Why Gypsy Tanzania Tours</span><h2>A small local company, by choice</h2></div></div><div class="g3"><div class="fact rv"><b class="fig">2017</b><h3>At home in Moshi</h3><p>A registered tour operator at the foot of Kilimanjaro.</p></div><div class="fact rv"><b class="fig">5.0</b><h3>17 reviews, all five stars</h3><p>Rated by travellers on SafariBookings.</p></div><div class="fact rv"><b class="fig">365</b><h3>Your dates, your trip</h3><p>Private trips that can start any day of the year.</p></div></div></div></section><section class="sec crew" id="crew"><div class="w crew-in"><div class="ph rv"><img src="../../assets/photos/crew-gate.jpg" alt="The Gypsy Tanzania Tours crew at Marangu gate, Kilimanjaro National Park" style="object-position:50% 40%" loading="lazy"></div><div class="rv"><span class="lab">Your crew</span><h2>The people who meet you at the airport</h2><p>Guides, drivers, cooks and porters from Kilimanjaro. The same team plans your trip, answers your messages and travels with you.</p><ul><li><b>On safari</b><span>A driver-guide and a Land Cruiser with a pop-up roof</span></li><li><b>On the mountain</b><span>Lead guide, assistant guides, cook and porters</span></li><li><b>In Moshi</b><span>An office on Old Moshi Road, open to walk in</span></li></ul><a class="btn sec-btn" href="#">Meet the team</a></div></div></section><section class="sec revs" id="reviews"><div class="w"><div class="sec-h rv"><div><span class="lab">Reviews</span><h2>What travellers say</h2></div><div class="score"><b>5.0</b><span>out of 5 · 17 reviews on SafariBookings</span></div></div><div class="g3"><figure class="rev rv"><span class="st" aria-label="5 out of 5">★★★★★</span><blockquote>“Very friendly, knowledgeable, kind and very attentive. Fast and clear communication.”</blockquote><figcaption class="by"><b>Babs · United Kingdom</b>4 days · Serengeti, Ngorongoro, Tarangire</figcaption></figure><figure class="rev rv"><span class="st" aria-label="5 out of 5">★★★★★</span><blockquote>“Outstanding expertise, very kind and professional.”</blockquote><figcaption class="by"><b>Suday · Belgium</b>Safari · June 2024</figcaption></figure><figure class="rev rv"><span class="st" aria-label="5 out of 5">★★★★★</span><blockquote>“Excellent! Very helpful and full of fun.”</blockquote><figcaption class="by"><b>Andy Kali & family · United Kingdom</b>10 days · Safari and Zanzibar</figcaption></figure></div></div></section><section class="sec ask" id="ask"><div class="w ask-in"><div class="rv"><span class="lab">Plan my trip</span><h2>Tell us what you have in mind</h2><p>We answer within a day with a first plan and a price.</p><ul class="ways"><li><span>WhatsApp</span><a href="https://wa.me/255673454941">+255 673 454 941</a></li><li><span>Email</span><a href="mailto:info@gypsytanzaniatours.com">info@gypsytanzaniatours.com</a></li><li><span>Office</span>Old Moshi Road, Moshi, Kilimanjaro</li></ul></div><form class="form rv" onsubmit="return false"><div class="full"><label>What brings you to Tanzania</label><div class="chips" style="margin-top:8px"><label><input type="checkbox" name="i" checked><span>Safari</span></label><label><input type="checkbox" name="i"><span>Kilimanjaro</span></label><label><input type="checkbox" name="i"><span>Zanzibar</span></label><label><input type="checkbox" name="i"><span>Day trip</span></label></div></div><label>Your name<input type="text" autocomplete="name"></label><label>Email<input type="email" autocomplete="email"></label><label>When<select><option>January 2027</option><option>February 2027</option><option>June 2027</option><option>July 2027</option><option>Not sure yet</option></select></label><label>Travellers<select><option>2 adults</option><option>1 adult</option><option>3 to 4</option><option>5 or more</option></select></label><label class="full">Anything else<textarea></textarea></label><button class="btn pri" type="submit">Send my request</button></form></div></section><footer class="ft"><div class="w"><div class="ft-in"><div><a class="brand" href="#"><svg class="mk" viewBox="120 180 1120 720" role="img" aria-label="Gypsy Tanzania Tours"><defs><linearGradient id="sg13" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#b92d00"/><stop offset=".55" stop-color="#e85a00"/><stop offset="1" stop-color="#ff7a05"/></linearGradient><clipPath id="sc13"><circle cx="882" cy="540" r="345"/></clipPath></defs><circle cx="882" cy="540" r="345" fill="url(#sg13)"/><g fill="#fff"><g transform="translate(0,984) scale(.1,-.1)"><path d="M8220 7195 c-20 -24 6 -126 62 -238 51 -102 51 -101 172 -173 26 -16 61 -37 78 -48 16 -10 71 -29 121 -41 185 -45 363 -98 393 -116 18 -11 58 -24 90 -30 165 -31 220 -129 155 -277 -28 -64 -31 -80 -31 -174 0 -197 -28 -283 -142 -436 -88 -118 -242 -269 -389 -380 -52 -40 -132 -101 -179 -137 -142 -110 -445 -246 -625 -280 -44 -9 -152 -20 -240 -25 -201 -12 -198 -12 -385 -67 -179 -52 -170 -48 -276 -124 -45 -32 -101 -67 -125 -78 -24 -10 -60 -35 -79 -56 -19 -20 -62 -55 -95 -78 -33 -22 -82 -61 -110 -85 -27 -25 -75 -56 -105 -69 -30 -13 -104 -49 -165 -79 -60 -30 -136 -61 -169 -69 -32 -8 -80 -28 -105 -45 -26 -16 -65 -36 -86 -44 -39 -14 -107 -44 -245 -109 -246 -115 -361 -132 -939 -141 -335 -6 -353 -8 -487 -72 -63 -30 -76 -41 -112 -96 -23 -35 -61 -90 -86 -123 -25 -33 -58 -78 -73 -100 -18 -25 -51 -52 -91 -73 -84 -45 -82 -59 15 -112 114 -62 139 -83 159 -137 9 -27 32 -88 51 -137 40 -105 39 -123 -21 -203 -51 -70 -115 -108 -206 -122 -36 -6 -94 -20 -128 -31 -87 -27 -497 -24 -814 6 -141 14 -182 -18 -458 -354 -28 -34 -72 -79 -98 -100 -59 -47 -167 -162 -214 -227 -56 -77 -113 -126 -239 -208 -131 -85 -155 -110 -206 -211 -64 -127 -216 -287 -287 -300 -68 -13 -166 -115 -166 -173 0 -81 132 -103 215 -38 20 17 59 46 85 65 125 92 162 124 226 195 38 42 84 102 102 133 46 77 61 93 177 180 142 106 198 123 226 70 15 -29 -22 -143 -65 -196 -65 -81 -105 -242 -68 -275 60 -54 280 93 366 243 62 109 479 537 561 576 28 13 70 35 95 49 62 35 191 35 340 0 69 -16 136 -25 195 -25 52 0 126 -9 175 -20 71 -16 123 -20 318 -20 268 0 273 1 363 84 73 68 139 100 258 125 103 23 178 62 225 118 15 18 49 44 75 57 32 17 85 67 171 161 177 195 228 213 460 165 52 -11 111 -20 131 -20 20 0 56 -7 80 -16 116 -42 656 -26 751 22 25 13 81 31 123 39 42 9 114 31 158 49 45 18 122 43 171 55 49 12 118 36 154 53 37 17 82 36 102 43 172 63 428 222 654 405 93 76 111 96 135 152 11 25 35 64 54 85 19 21 61 79 94 128 99 148 229 255 384 315 185 71 253 -1 177 -190 -14 -36 -31 -99 -37 -140 -10 -66 -19 -91 -60 -167 -5 -10 -25 -53 -45 -96 -28 -61 -54 -97 -119 -165 -91 -94 -117 -135 -117 -180 0 -36 37 -72 75 -72 32 0 232 90 282 127 35 25 128 206 159 306 9 29 31 86 49 127 19 41 41 101 50 133 19 65 78 225 136 369 97 239 69 379 -81 403 -197 31 -213 164 -39 334 37 36 105 103 151 147 46 45 117 105 158 134 41 28 100 69 130 91 119 86 198 92 435 32 332 -86 548 -6 581 214 15 102 -28 148 -203 212 -139 51 -135 49 -237 131 -137 111 -184 277 -128 456 52 168 24 244 -92 244 -111 0 -137 36 -155 216 -11 122 -36 178 -109 246 -53 50 -55 50 -212 68 -145 16 -186 28 -238 70 -79 62 -152 77 -152 32 0 -24 41 -62 115 -105 33 -20 84 -56 114 -82 30 -25 76 -58 104 -71 145 -74 239 -243 183 -329 -32 -48 -63 -38 -201 70 -22 17 -65 46 -95 64 -30 19 -69 46 -87 62 -82 71 -253 128 -478 159 -158 21 -238 40 -300 69 -72 35 -225 168 -244 214 -7 17 -19 47 -27 65 -15 35 -34 41 -54 17z"/></g></g></svg><span class="wm"><b>Gypsy Tanzania Tours</b><small>Safari on Safari</small></span></a><p class="about">Wildlife safaris, Kilimanjaro climbs, cultural tours and Zanzibar beach holidays, from Moshi.</p></div><div><h4>Trips</h4><ul><li><a href="#">Safaris</a></li><li><a href="#">Kilimanjaro</a></li><li><a href="#">Zanzibar</a></li><li><a href="#">Day trips</a></li></ul></div><div><h4>Company</h4><ul><li><a href="#">About us</a></li><li><a href="#">Reviews</a></li><li><a href="#">Booking terms</a></li><li><a href="#">Climbing gear</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="https://wa.me/255673454941">+255 673 454 941</a></li><li><a href="mailto:info@gypsytanzaniatours.com">info@gypsytanzaniatours.com</a></li><li>Old Moshi Road, Moshi, Kilimanjaro</li><li><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">TripAdvisor</a></li></ul></div></div><div class="legal"><span>© 2026 Gypsy Tanzania Tours</span><span>Moshi, Tanzania</span></div></div></footer><div class="mbar"><a class="btn pri" href="#ask">Plan my trip</a><a class="btn wa" href="https://wa.me/255673454941">WhatsApp</a></div>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/designer.js"></script>
+</body>
+</html>
