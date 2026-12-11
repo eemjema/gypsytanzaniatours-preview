@@ -17,7 +17,9 @@
         ['g-milango.html', 'G · Milango'],
         ['h-wageni.html', 'H · Wageni'],
         ['i-bei.html', 'I · Bei'],
-        ['j-msimu.html', 'J · Msimu']
+        ['j-msimu.html', 'J · Msimu'],
+        ['k-combined-sun.html', 'K · Combined 1'],
+        ['l-combined-photos.html', 'L · Combined 2']
     ];
     var css = '.gt-dbar{position:relative;z-index:1000;height:28px;display:flex;align-items:center;gap:14px;padding:0 14px;' +
         'background:#0f0f0e;color:#9b978d;font:10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;' +
