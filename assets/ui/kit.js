@@ -5,7 +5,7 @@
  *   [data-stepper] [data-dec] [data-inc] <output>   a count; fires "step" with {key, value}
  *   [data-next] [data-contact]     reveals the rest of a form
  *   [data-sort="#list"] [data-by]  sorts a list by a data attribute
- *   [data-spy]                     marks the link of the section in view
+ *   [data-spy] .spy-now .spy-links marks the link of the section in view; on a phone the list folds behind .spy-now
  * UiKit.show(el, on) and UiKit.fold(details, open) are there for a site's own scripts. */
 (function () {
     function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -97,10 +97,21 @@
 
     all('[data-spy]').forEach(function (nav) {
         var links = all('a', nav), targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        var now = nav.querySelector('.spy-now'), label = now && now.querySelector('b');
         function mark() {
-            var at = 0;
-            targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 180) { at = i; } });
+            var at = 0, line = nav.getBoundingClientRect().bottom + 40;
+            targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < line) { at = i; } });
             links.forEach(function (a, i) { if (i === at) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
+            if (label) { label.textContent = links[at].textContent; }
+        }
+        function fold(open) {
+            nav.classList.toggle('open', open);
+            now.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (now) {
+            now.addEventListener('click', function () { fold(!nav.classList.contains('open')); });
+            links.forEach(function (a) { a.addEventListener('click', function () { fold(false); }); });
+            document.addEventListener('pointerdown', function (e) { if (!nav.contains(e.target)) { fold(false); } });
         }
         window.addEventListener('scroll', mark, {passive: true});
         mark();

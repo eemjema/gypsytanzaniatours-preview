@@ -485,11 +485,14 @@ a.row:hover .nm{color:var(--deep)}
 .qa-in .lab{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--dim)}
 .qa-in .faq{margin-top:0}
 .spy{position:sticky;top:72px;z-index:40;background:var(--bg);border-bottom:1px solid var(--ln)}
-.spy .w{display:flex;gap:26px;height:46px;align-items:center;font-size:13.5px;font-weight:500;color:var(--dim)}
+.spy .w{position:relative;height:46px}
+.spy-now{display:none}
+.spy-links{display:flex;gap:26px;height:100%;align-items:center;font-size:13.5px;font-weight:500;color:var(--dim)}
 .spy a{position:relative;height:100%;display:flex;align-items:center;transition:color .2s}
 .spy a:hover{color:var(--tx)}
 .spy a[aria-current]{color:var(--deep)}
 .spy a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--deep)}
+.sec[id],.said[id]{scroll-margin-top:116px}
 .thero{background:var(--tint);padding:24px 0 0}
 .thero .crumb{margin-bottom:20px}
 .thero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:52px;align-items:center}
@@ -621,6 +624,7 @@ button.pr:hover{background:color-mix(in srgb,var(--tint) 55%,transparent)}
 .ctl-n{display:block;margin-bottom:12px;font-size:12.5px;color:var(--dim)}
 .form.flat{padding:0;background:none;border-radius:0}
 .ctl-b.wide{grid-column:1/-1}
+.spy.demo{position:static;border:1px solid var(--ln);border-radius:12px}.spy.demo .w{padding:0 18px}.spy.demo .spy-links{position:static;display:flex;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0;gap:26px;height:100%}
 .vt{aspect-ratio:3/2;border-radius:12px}
 .ctl-b.other{--ui-accent:#1f5f4a;--ui-on-accent:#fff;--ui-line:#b9c4bd;--ui-hover:#eef3ef;--ui-fg:#14251d;--ui-dim:#5f7268;--ui-radius:4px;--ui-radius-pop:6px;--ui-h:40px;background:#f7faf7;border-color:#d7e0da;border-radius:6px;color:#14251d}
 .ctl-b.other .ui-day,.ctl-b.other .ui-nav{border-radius:4px}
@@ -693,7 +697,17 @@ button.pr:hover{background:color-mix(in srgb,var(--tint) 55%,transparent)}
   .thero h1{font-size:30px}
   .thero .gal{grid-template-rows:200px 120px}
   .hcta .btn{flex:1}
-  .spy{display:none}
+  .spy{top:62px}
+  .spy .w{height:44px}
+  .spy-now{display:flex;align-items:center;gap:8px;width:100%;height:100%;padding:0;border:0;background:none;font:inherit;font-size:13.5px;color:var(--dim);cursor:pointer;text-align:left}
+  .spy-now b{flex:1;font-weight:600;color:var(--tx)}
+  .spy.open .car{transform:translateY(1px) rotate(225deg)}
+  .spy-links{position:absolute;left:0;right:0;top:100%;height:auto;display:grid;gap:0;padding:4px 18px 10px;background:var(--bg);border-bottom:1px solid var(--ln);
+    box-shadow:0 22px 30px -26px color-mix(in srgb,var(--tx) 60%,transparent);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+  .spy.open .spy-links{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+  .spy a{height:44px;border-top:1px solid var(--ln);font-size:15px}
+  .spy a[aria-current]::after{display:none}
+  .sec[id],.said[id],.anchor{scroll-margin-top:112px}
   .acc summary{grid-template-columns:minmax(0,1fr) 14px;gap:4px 10px}
   .acc summary>b{grid-column:1/-1}
   .acc .pill{grid-column:1;justify-self:start;grid-row:3}
