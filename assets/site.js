@@ -1,6 +1,7 @@
-/* Product behaviour shared by the Home directions: the phone menu, the reveal on scroll, tab sets, the trip builder. */
+/* This site's own behaviour: the phone menu, the reveal on scroll, the trip price, the trip builder. Reusable behaviour is in assets/ui/. */
 (function () {
     function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+    var show = window.UiKit.show;
 
     var burger = document.querySelector('.burger'), drawer = document.getElementById('drawer');
     if (burger && drawer) {
@@ -26,15 +27,28 @@
         items.forEach(function (el) { el.classList.add('in'); });
     }
 
-    all('[data-tabs]').forEach(function (set) {
-        var tabs = all('[data-tab]', set), panels = all('[data-panel]', set);
-        tabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                tabs.forEach(function (t) { t.classList.toggle('on', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
-                panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === tab.getAttribute('data-tab')); });
-                set.setAttribute('data-on', tab.getAttribute('data-tab'));
-            });
-        });
+    all('[data-trip]').forEach(function (trip) {
+        var prices = JSON.parse(trip.getAttribute('data-prices')), keys = Object.keys(prices), state = {pkg: keys[0], adults: 2, children: 0};
+        var scope = [trip].concat(all('.mbar'));
+        function usd(n) { return '$' + n.toLocaleString('en-US'); }
+        function put(name, text) { scope.forEach(function (root) { all('[data-out="' + name + '"]', root).forEach(function (el) { el.textContent = text; }); }); }
+        function draw() {
+            var p = prices[state.pkg], size = Math.min(state.adults, 6), pp = p.pp[size - 1];
+            put('pp', usd(pp));
+            put('total', usd(pp * state.adults));
+            put('who', state.adults + (state.adults === 1 ? ' adult' : ' adults'));
+            put('name', p.name);
+            put('line', p.line);
+            all('[data-out="kids"]', trip).forEach(function (el) { show(el, !!state.children); });
+            all('[data-pkg]', trip).forEach(function (el) { el.hidden = el.getAttribute('data-pkg') !== state.pkg; });
+            all('[data-pick]', trip).forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-pick') === state.pkg); });
+            all('[data-size-on]', trip).forEach(function (el) { el.setAttribute('data-size-on', size); });
+            all('input[name=pkg]', trip).forEach(function (el) { el.checked = el.value === state.pkg; });
+        }
+        trip.addEventListener('step', function (e) { state[e.detail.key] = e.detail.value; draw(); });
+        all('input[name=pkg]', trip).forEach(function (el) { el.addEventListener('change', function () { state.pkg = el.value; draw(); }); });
+        all('[data-pick]', trip).forEach(function (el) { el.addEventListener('click', function () { state.pkg = el.getAttribute('data-pick'); draw(); }); });
+        draw();
     });
 
     all('[data-chain]').forEach(function (chain) {

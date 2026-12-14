@@ -21,6 +21,19 @@
         ['k-combined-sun.html', 'K · Combined 1'],
         ['l-combined-photos.html', 'L · Combined 2']
     ];
+    var SITE = [
+        ['guide.html', 'Guide'],
+        ['index.html', 'Home'],
+        ['safaris.html', 'Safaris'],
+        ['kilimanjaro.html', 'Kilimanjaro'],
+        ['zanzibar.html', 'Zanzibar'],
+        ['day-trips.html', 'Day trips'],
+        ['trip-safari.html', 'A safari'],
+        ['trip-kilimanjaro.html', 'A climb'],
+        ['about.html', 'About'],
+        ['contact.html', 'Contact'],
+        ['plan-my-trip.html', 'Plan my trip']
+    ];
     var css = '.gt-dbar{position:relative;z-index:1000;height:28px;display:flex;align-items:center;gap:14px;padding:0 14px;' +
         'background:#0f0f0e;color:#9b978d;font:10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;' +
         'text-transform:uppercase;overflow-x:auto;scrollbar-width:none;white-space:nowrap}' +
@@ -55,6 +68,14 @@
         var here = location.pathname.split('/').pop();
         var bar = document.createElement('div');
         bar.className = 'gt-dbar';
+        if (/\/site\//.test(location.pathname)) {
+            bar.innerHTML = '<a class="gt-b" href="' + root + 'index.html">← All designs</a><span class="gt-d">Chosen design</span>' +
+                SITE.map(function (h) {
+                    return '<a href="' + h[0] + '"' + (here === h[0] ? ' class="gt-on"' : '') + '>' + h[1] + '</a>';
+                }).join('') + '<span class="gt-sp"></span><a href="' + root + 'screens.html?p=site/' + here + '">Screens</a>';
+            document.body.insertBefore(bar, document.body.firstChild);
+            return;
+        }
         bar.innerHTML = '<a class="gt-b" href="' + root + 'index.html">← All ten designs</a><span class="gt-d">Review</span>' +
             HOME.map(function (h) {
                 return '<a href="' + root + 'variants/home/' + h[0] + '"' + (here === h[0] ? ' class="gt-on"' : '') + ' title="' + h[1] + '">' + (here === h[0] ? h[1] : h[1].charAt(0)) + '</a>';

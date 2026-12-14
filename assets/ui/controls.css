@@ -1,0 +1,42 @@
+/* In-house form controls: a dropdown and a date picker that replace the browser's own.
+ * Brand-neutral: every colour, radius and size is a custom property a site sets once.
+ *   --ui-bg --ui-fg --ui-dim --ui-line --ui-hover --ui-accent --ui-on-accent --ui-radius --ui-radius-pop --ui-h --ui-shadow */
+.ui-field{position:relative;--_bg:var(--ui-bg,#fff);--_fg:var(--ui-fg,#1a1a1a);--_dim:var(--ui-dim,#6b6b6b);--_line:var(--ui-line,#c9c9c9);--_hover:var(--ui-hover,#f3f3f3);
+  --_accent:var(--ui-accent,#1a1a1a);--_on:var(--ui-on-accent,#fff);--_r:var(--ui-radius,8px);--_rp:var(--ui-radius-pop,12px);--_h:var(--ui-h,46px)}
+.ui-native{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;pointer-events:none}
+.ui-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:var(--_h);padding:0 13px;border:1px solid var(--_line);border-radius:var(--_r);
+  background:var(--_bg);color:var(--_fg);font:inherit;font-weight:400;font-size:15px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ui-btn:hover{border-color:var(--_fg)}
+.ui-btn:focus-visible,.ui-open>.ui-btn{outline:0;border-color:var(--_accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--_accent) 16%,transparent)}
+.ui-val{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-val.ui-empty{color:var(--_dim)}
+.ui-caret{flex:none;width:7px;height:7px;margin:-3px 3px 0 0;border-right:1.5px solid var(--_dim);border-bottom:1.5px solid var(--_dim);transform:rotate(45deg);transition:transform .25s}
+.ui-open>.ui-btn .ui-caret{transform:translateY(4px) rotate(225deg)}
+.ui-ico{flex:none;width:16px;height:16px;color:var(--_dim)}
+.ui-pop{position:absolute;z-index:60;left:0;top:calc(100% + 6px);min-width:100%;padding:6px;border:1px solid color-mix(in srgb,var(--_line) 60%,transparent);border-radius:var(--_rp);background:var(--_bg);color:var(--_fg);
+  box-shadow:var(--ui-shadow,0 22px 44px -26px rgba(0,0,0,.45));opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.ui-open>.ui-pop{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+.ui-up>.ui-pop{top:auto;bottom:calc(100% + 6px)}
+.ui-list{max-height:280px;overflow-y:auto}
+.ui-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:calc(var(--_r) - 3px);font-size:14.5px;font-weight:400;cursor:pointer;transition:background .15s}
+.ui-opt.ui-active{background:var(--_hover)}
+.ui-opt[aria-selected=true]{font-weight:600}
+.ui-opt[aria-selected=true]::after{content:"✓";color:var(--_accent);font-weight:700}
+.ui-cal{width:300px;padding:12px}
+.ui-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ui-cal-h b{font-size:15px;font-weight:600}
+.ui-nav{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:999px;background:none;color:var(--_fg);cursor:pointer;transition:background .15s}
+.ui-nav:hover{background:var(--_hover)}
+.ui-nav:disabled{opacity:.3;cursor:default;background:none}
+.ui-nav::before{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateX(2px) rotate(45deg)}
+.ui-next::before{transform:translateX(-2px) rotate(225deg)}
+.ui-dow,.ui-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.ui-dow span{padding:4px 0 6px;font-size:11px;font-weight:600;color:var(--_dim)}
+.ui-days.ui-swap{animation:ui-swap .25s}
+@keyframes ui-swap{from{opacity:0;transform:translateY(4px)}}
+.ui-day{height:36px;border:0;border-radius:999px;background:none;color:var(--_fg);font:inherit;font-size:13.5px;font-weight:400;cursor:pointer;transition:background .15s,color .15s}
+.ui-day:hover,.ui-day:focus-visible{outline:0;background:var(--_hover)}
+.ui-day:disabled{color:color-mix(in srgb,var(--_fg) 28%,transparent);cursor:default;background:none}
+.ui-day.ui-today{box-shadow:inset 0 0 0 1px var(--_line)}
+.ui-day[aria-selected=true]{background:var(--_accent);color:var(--_on);font-weight:600}
+@media (prefers-reduced-motion:reduce){.ui-pop,.ui-caret,.ui-days.ui-swap{transition:none;animation:none}}
