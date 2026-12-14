@@ -32,7 +32,13 @@
         ['trip-kilimanjaro.html', 'A climb'],
         ['about.html', 'About'],
         ['contact.html', 'Contact'],
-        ['plan-my-trip.html', 'Plan my trip']
+        ['plan-my-trip.html', 'Plan my trip'],
+        ['place.html', 'A place'],
+        ['trip-day.html', 'A day trip'],
+        ['sent.html', 'Sent'],
+        ['reviews.html', 'Reviews'],
+        ['terms.html', 'Terms'],
+        ['404.html', '404']
     ];
     var css = '.gt-dbar{position:relative;z-index:1000;height:28px;display:flex;align-items:center;gap:14px;padding:0 14px;' +
         'background:#0f0f0e;color:#9b978d;font:10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;' +
