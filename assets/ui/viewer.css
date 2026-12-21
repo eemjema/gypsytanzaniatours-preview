@@ -15,6 +15,7 @@
 .ui-viewer-cap span{opacity:.65;font-variant-numeric:tabular-nums}
 .ui-viewer button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:inherit;cursor:pointer;transition:background .2s}
 .ui-viewer button:hover{background:rgba(255,255,255,.24)}
+.ui-viewer button[hidden]{display:none}
 .ui-viewer button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .ui-viewer-x{grid-area:1/3}
 .ui-viewer-p{grid-area:2/1}.ui-viewer-n{grid-area:2/3}
